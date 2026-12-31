@@ -1,0 +1,21 @@
+# What PreviewPort deploys for every pull request on this repo.
+#
+#   web - the React site, built by the Dockerfile, served by nginx.
+#         The ONLY service a visitor reaches; it forwards /api/* to api.
+#   api - json-server with a fresh copy of db.json per preview.
+#
+# "80" with no host part means: Docker picks a free host port, so many
+# previews can run side by side (PreviewPort's checker enforces this).
+
+services:
+  web:
+    build: .
+    ports:
+      - "80"
+    depends_on:
+      - api
+
+  api:
+    build:
+      context: .
+      dockerfile: docker/api.Dockerfile

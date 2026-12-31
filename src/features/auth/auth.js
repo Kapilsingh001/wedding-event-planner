@@ -1,4 +1,7 @@
-export const API_URL = 'http://localhost:3001';
+// Same rule as src/services/api.js: one place for the API address.
+// Locally it is JSON Server on port 3001; in a deployment (Vercel,
+// PreviewPort previews) VITE_API_URL points at the real API instead.
+export const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3001';
 
 export function getUser() {
   try {
