@@ -22,8 +22,9 @@ function Hero() {
           <p className="hero-brand brand-script">Kalyanam</p>
           <p className="eyebrow">Wedding &amp; Event Planning Platform</p>
           <h1>
-            Plan Your Dream Wedding <span>Without the Planning Chaos</span>
-          </h1>
+  Plan Your Dream Wedding.
+  <span>Leave the Chaos to Us.</span>
+</h1>
           <p className="hero-lead">
             Manage vendors, events, budget and guests from one place.
           </p>
